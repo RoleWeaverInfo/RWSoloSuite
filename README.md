@@ -4,14 +4,16 @@ Build single-player Neverwinter Nights: Enhanced Edition adventures with AI-assi
 
 ## Get started
 
-Download **version 1.3.0** from [GitHub Releases](https://github.com/RoleWeaverInfo/RWSoloSuite/releases/latest). Application packages include Python: Windows x64 installer, Linux x64/ARM64 archives, and macOS Intel/Apple Silicon apps. See the release notes for supported OS versions and known limitations. The repository and release downloads are public; no GitHub sign-in is required.
+Version **1.3.1** fixes companion replies discarded by custom listening scripts, transient Windows import locks and oversized compiler commands in large conversions. New AI defaults are Normal, Characterful, Occasional and Conversational. Rebuild older modules and start a new game for updated native scripts; saved profiles can be reused.
+
+Download **version 1.3.1** from [GitHub Releases](https://github.com/RoleWeaverInfo/RWSoloSuite/releases/latest). Application packages include Python: Windows x64 installer, Linux x64/ARM64 archives, and macOS Intel/Apple Silicon apps. See the release notes for supported OS versions and known limitations. The repository and release downloads are public; no GitHub sign-in is required.
 
 - [Installation, API keys and updates](docs/INSTALLATION.md)
 - [Talk to AI NPCs and use companions](docs/PLAYER-GUIDE.md)
 - [Create an adventure with ChatGPT and Studio](docs/CREATE-AN-ADVENTURE.md)
 - [Convert an existing module: step-by-step guide](docs/CONVERT-A-MODULE.md)
 - [Included Emberseal adventure](docs/EMBERSEAL.md)
-- [Release notes](docs/RELEASE-1.3.0.md)
+- [Release notes](docs/RELEASE-1.3.1.md)
 - [Guardrails and token usage](GUARDRAILS-AND-USAGE.md)
 
 Start Role Weaver before opening NWN. The service opens a local dashboard at `http://127.0.0.1:8766`. Normal startup starts only the service. Install and register the adventure's matching `.mod` and `.rwproject.json`, then open NWN. You can also use **Build & share → Play in NWN** to install and launch an exported build directly. Closing the browser leaves the service running; use **AI service → Stop Role Weaver** when finished.
@@ -22,15 +24,17 @@ You need your own NWN:EE installation for its game resources. Aurora editing req
 
 **The Emberseal of Briarwatch** is the only bundled example. Fresh installations open its editable project and include a compiled `rw_ember_v3.mod` build with its matching AI profile, required geometry HAK and three annotated floorplans. Queen Elowen asks you to recover a stolen ward from the goblin chieftain Skarn Ashhand and promises 300 gold. Explore the keep, walled market courtyard and farm/forest road, then Ember Hollow. Designed for levels 3–4 with a two-member party.
 
-Third-party conversion inputs, including Snow Hunt, are not included in the repository or release downloads. Import your own legally obtained modules. Conversion compatibility support does not include the original adventure, extracted profiles, maps, dialogue or content packs.
+Third-party conversion inputs and converted community adventures are not included in this repository or its application packages.
 
-Use **Build & share → Play in NWN** to install and start the included build, or download **Share / Aurora ZIP** there. The release page also provides **The-Emberseal-of-Briarwatch-1.3.0.zip**, ready for play and Aurora editing. Extract the complete ZIP; its HAK is required. No regeneration or AI generation credit is needed to play the supplied build. This release refreshes Emberseal's AI scripts for `!aisettings` while retaining its reviewed story and maps; start a new game to use them.
+A separate [community conversion test pack](https://neverwintervault.org/sites/all/modules/pubdlcnt/pubdlcnt.php?fid=295846) on Neverwinter Vault includes Swordflight Chapter One, Honor Among Thieves, The Cave of Songs, Against the Giants (G1): Steading of the Hill Giant Chief, and Pool of Radiance. These playtest copies are not bundled in Studio or hosted in this repository. Install their matching AI profiles and required content, configure your own API key, and **keep Studio running while playing**. See the [Vault download page](https://neverwintervault.org/project/nwnee/other/tool/role-weaver-module-studio) for details and original adventure credits.
+
+Use **Build & share → Play in NWN** to install and start the included build, or download **Share / Aurora ZIP** there. The release page also provides **The-Emberseal-of-Briarwatch-1.3.1.zip**, ready for play and Aurora editing. Extract the complete ZIP; its HAK is required. No regeneration or AI generation credit is needed to play the supplied build. This release refreshes Emberseal's AI scripts for `!aisettings` while retaining its reviewed story and maps; start a new game to use them.
 
 On an existing installation, choose **Load Emberseal example** in the sidebar. An existing Emberseal draft is backed up before replacement; other projects, modules and saves are preserved. Silent Bell, the Courier and their trial modules are not included as examples. The internal `authoring-template.erf` is a build resource, not a selectable adventure.
 
 ## Launch, update and play
 
-- **Find a nearby NPC:** in modules converted with 1.3.0, close any dialogue and type `!npcs` in **Talk**. Select a visible, available character within 12 metres, then type your question normally. Use `!companions` for familiars and summons. Created adventures such as Emberseal use **Talk freely with AI** or `!talk <alias> <message>`.
+- **Find a nearby NPC:** in modules converted with 1.3.0 or later, close any dialogue and type `!npcs` in **Talk**. Select a visible, available character within 12 metres, then type your question normally. Use `!companions` for familiars and summons. Created adventures such as Emberseal use **Talk freely with AI** or `!talk <alias> <message>`.
 - **Tune AI replies during play:** type `!aisettings` in **Talk** in newly built or rebuilt adventures. Defaults are Normal reply length, Characterful speech, Occasional action descriptions and Conversational follow-up questions. Settings persist when you save the game; changing them makes no API request. See the [command guide](docs/PLAYER-GUIDE.md#quick-command-reference).
 - **Play in NWN:** install a selected exported build and its packaged dependencies, register its matching AI profile, and open character selection. Exit an existing NWN session first; use NWN's own Load Game menu for saves.
 - **Update software:** check public GitHub releases, download the correct platform package, verify its checksum, then install and restart the service and dashboard together. Projects and saved keys are preserved. Automatic installation applies to native packages; source checkouts are never overwritten.

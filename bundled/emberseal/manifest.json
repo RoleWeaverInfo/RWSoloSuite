@@ -1,9 +1,9 @@
 {
-  "build_id": "06e2cc02d237c49cf755",
+  "build_id": "b12f7ca40fce0c18fc2a",
   "project_id": "emberseal_demo",
   "title": "The Emberseal of Briarwatch",
   "module": "rw_ember_v3.mod",
-  "sha256": "686213ab210ea1adddac43579b007fe3f436cf76439262f6843e8a9a989840f4",
+  "sha256": "39aed277b3abc079072c114fb01369dd658c73d240cbae467422ae56077b87d9",
   "resources": 261,
   "areas": 3,
   "rooms": 14,

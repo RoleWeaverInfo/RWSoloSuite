@@ -6,7 +6,6 @@ import hashlib
 import json
 import math
 import shutil
-import subprocess
 import tempfile
 import zipfile
 from .authoring import validate, review, CREATURES, DECOR, APPEARANCES, ITEM_BASES
@@ -14,6 +13,7 @@ from .content import canonical
 from .module_names import module_tag
 from .layout import plan, native_tiles, center, exit_point, access_points
 from .storage import write_json
+from .nwn_compiler import compile_scripts
 from .nwn.gff import read,write,text
 from .nwn.module_copy import resources
 from .nwn.game_assets import GameAssets
@@ -509,9 +509,7 @@ def _build(p,store,game_root,compiler):
     with tempfile.TemporaryDirectory(prefix='adventure-',dir=store.root) as temp:
         out=Path(temp);source=out/'source';source.mkdir();compiled=out/'compiled';compiled.mkdir()
         for name,body in scripts.items():(source/(name+'.nss')).write_text(body+'\n',encoding='utf-8')
-        # nwnsc's Unix build preserves slashes in input filenames when deriving
-        # output names. Compile basenames from the source directory on every OS.
-        result=subprocess.run([str(compiler.resolve()),'-n',str(game_root.resolve()),'-i',str(source.resolve()),'-b',str(compiled.resolve()),*[p.name for p in sorted(source.glob('*.nss'))]],cwd=source,capture_output=True,text=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        result=compile_scripts(compiler,game_root,source,compiled,timeout=180)
         if result.returncode:raise ValueError('NWScript compilation failed: '+(result.stdout+result.stderr)[-6500:])
         (out/'compile.log').write_text(result.stdout+result.stderr,encoding='utf-8')
         for name,body in scripts.items():

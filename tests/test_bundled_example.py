@@ -24,6 +24,13 @@ class BundledExampleTests(unittest.TestCase):
         for name in ('aw_dlg_ui','aw_dlg_pref'):
             self.assertIn((name,2009),module.index)
         self.assertIn(('aw_dlg_evt',2010),module.index)
+        # Updating the service alone cannot update embedded module scripts.
+        # Release packages must ship the current companion handler/defaults.
+        root=Path(__file__).resolve().parents[1]
+        for name in ('aw_cp_dialog','aw_dlg_pref','aw_dlg_ui','aw_cp_ui'):
+            source=(root/'authoring_scripts'/(name+'.nss')).read_bytes()
+            self.assertEqual(module.get(name,2009).replace(b'\r\n',b'\n').rstrip(),source.replace(b'\r\n',b'\n').rstrip())
+        self.assertTrue(module.get('aw_cp_dialog',2010).startswith(b'NCS V1.0'))
         p=json.loads(files['project.json'].read_text(encoding='utf-8'))
         sidecar=json.loads(files['rw_ember_v3.rwproject.json'].read_text(encoding='utf-8'))
         self.assertEqual(sidecar['project'],p);self.assertEqual(sidecar['build_id'],info['build_id'])

@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -8,10 +9,31 @@ from .content import seed, validate_project,canonical
 
 
 def write_json(path,value):
+    """Replace a complete JSON document, tolerating short Windows file locks."""
+    payload=json.dumps(value,ensure_ascii=False,indent=2)+'\n'
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
-    temp=path.with_suffix(path.suffix+'.tmp')
-    temp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    os.replace(temp,path)
+    temp=None
+    try:
+        # Separate writers must not overwrite or rename each other's staging
+        # file. Keep it beside the destination for an atomic same-volume swap,
+        # and close it before replacing (required on Windows).
+        with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',
+                dir=path.parent,prefix='.'+path.name+'.',suffix='.tmp',delete=False) as stream:
+            temp=Path(stream.name);stream.write(payload)
+        for attempt in range(6):
+            try:
+                os.replace(temp,path)
+                return
+            except OSError as exc:
+                # Readers/scanners may briefly deny rename/delete sharing.
+                # Genuine permission errors still surface after a bounded
+                # 1.55-second wait; unrelated failures are never retried.
+                if getattr(exc,'winerror',None) not in (5,32,33) or attempt==5:raise
+                time.sleep(.05*2**attempt)
+    finally:
+        if temp is not None:
+            try:temp.unlink(missing_ok=True)
+            except OSError:pass  # Do not mask the original write failure.
 
 
 class Store:

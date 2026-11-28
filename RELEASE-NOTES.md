@@ -1,3 +1,13 @@
+# 1.3.1 — companion and Windows conversion fixes
+
+Fix companion replies discarded by custom listening scripts, use Normal/Characterful/Occasional/Conversational response defaults, retry transient Windows JSON-write locks, and compile large modules in bounded batches to avoid WinError 206. Rebuild older modules and start a new game for the companion script changes; reuse saved profiles. Emberseal is refreshed and remains the only bundled example. A separate five-module playtest pack is linked on Neverwinter Vault.
+
+See [1.3.1 release notes](docs/RELEASE-1.3.1.md), [installation](docs/INSTALLATION.md), [conversion](docs/CONVERT-A-MODULE.md) and [player instructions](docs/PLAYER-GUIDE.md).
+
+# 1.3.0 — AI dialogue controls and faster conversions
+
+Added `!npcs`, `!aisettings`, lighter converted runtime scripts, resumable profile generation with visible progress, and longer module filenames. See the [1.3.0 release notes](docs/RELEASE-1.3.0.md) for the original release details.
+
 # 1.2.0 — general mission importer
 
 Import native journal missions into editable objective and gold/XP drafts, then choose original scripts or experimental Studio control separately for each mission. Compatible missions gain checked task menus and AI actions. Script conflicts are explained before takeover; inactive drafts remain editable. Maps and placements stay unchanged, and original scripts are backed up with a preservation report.

@@ -1,12 +1,14 @@
 # How to convert an existing NWN module
 
-Role Weaver Module Studio 1.3.0 can analyse an existing Neverwinter Nights 1 / Enhanced Edition module and create a separate copy with AI conversations, native merchant support and companion capabilities. It preserves the original maps and placements. Original quests remain in control unless you explicitly enable a supported experimental mission conversion.
+Role Weaver Module Studio 1.3.1 can analyse an existing Neverwinter Nights 1 / Enhanced Edition module and create a separate copy with AI conversations, native merchant support and companion capabilities. It preserves the original maps and placements. Original quests remain in control unless you explicitly enable a supported experimental mission conversion.
 
-**The Emberseal of Briarwatch is the only included example.** Supply your own legally obtained community modules and required content packs. Snow Hunt and its generated copies are not included or hosted by this project. Permission to play a module does not automatically grant permission to redistribute a converted copy.
+**The Emberseal of Briarwatch is the only included example.** Supply your own legally obtained community modules and required content packs. Community adventures are not bundled or hosted on GitHub; a separate [five-module playtest ZIP](https://neverwintervault.org/sites/all/modules/pubdlcnt/pubdlcnt.php?fid=295846) is available on the Vault. It requires matching AI profiles, any required content, and Studio running during play. Permission to play a module does not automatically grant permission to redistribute a converted copy.
+
+Version 1.3.1 improves Windows import saves and large-script compilation. Update and retry with saved profiles; AI regeneration is unnecessary. Rebuild and start a new game to pick up the shared companion conversation fix.
 
 ## 1. Prepare Studio and the adventure
 
-1. Install [Studio 1.2.0 or later](https://github.com/RoleWeaverInfo/RWSoloSuite/releases/latest) for your computer. Windows, Linux and Mac application packages include Python and the NWScript compiler.
+1. Install [Studio 1.3.1 or later](https://github.com/RoleWeaverInfo/RWSoloSuite/releases/latest) for your computer. Windows, Linux and Mac application packages include Python and the NWScript compiler.
 2. Start NWN once and close it. Start Studio and check **Local settings → Local NWN folders and compiler**. Set the NWN installation and user folders. Keep the supplied compiler selected unless you have configured another compatible compiler.
 3. Extract the adventure download. Locate its `.mod`, required `.hak` packs and any custom `.tlk`. Keep an untouched original outside Studio's workspace. Extraction must happen before import; select the `.mod`, not its ZIP.
 4. To use live AI or optional profile generation, configure your own OpenAI or Gemini key in **Local settings → Set up your AI**. Local analysis, mission review and compilation do not require an AI request. **Explain with AI** and **Generate detailed AI profiles** use the authoring model; conversations during play use the gameplay model.
@@ -96,7 +98,7 @@ An AI statement is not proof that an item moved or a reward was paid. Check the 
 
 ## 7. Share or remove your conversion
 
-Share the complete exported ZIP only when the original authors' licenses permit it. Players need NWN:EE, Studio 1.2.0 or later, required packs, and their own API key for live AI. On another computer, extract the ZIP, copy `.mod` into the NWN user `modules` folder, `.hak` into `hak`, and `.tlk` into `tlk`. Start Studio and register the matching `.rwproject.json` on **AI service status → Register an adventure** before starting NWN.
+Share the complete exported ZIP only when the original authors' licenses permit it. Players should install the current Studio release (1.3.1), NWN:EE and required packs, and use their own API key for live AI. On another computer, extract the ZIP, copy `.mod` into the NWN user `modules` folder, `.hak` into `hak`, and `.tlk` into `tlk`. Start Studio and register the matching `.rwproject.json` on **AI service status → Register an adventure** before starting NWN. Keep Studio running during play.
 
 Use **Delete exported copy** to remove a local export, and **Delete analysis** to remove the imported snapshot/report. Both ask for confirmation. These controls do not delete the original download, installed modules, saves or retained runtime registrations. Official Studio releases include Emberseal only; your conversion workspace is not uploaded automatically.
 
@@ -105,6 +107,8 @@ Use **Delete exported copy** to remove a local export, and **Delete analysis** t
 | Symptom | What to check |
 | --- | --- |
 | Missing HAK or TLK | Extract the packs, set the dependency folder, then reimport/rebuild |
+| Windows access denied while saving analysis status | Updated Studio retries brief Windows file locks and uses a separate temporary file per write. Restart Studio after updating and retry the import. If it persists, check write access to the Studio workspace and whether another application is holding its files open |
+| WinError 206 when creating an AI copy | Large conversions can exceed Windows' command-line length limit even with a short module filename. Updated Studio compiles scripts in bounded batches and shows batch progress. Restart the updated Studio and retry **Create AI-enabled copy** using your saved profiles; reimporting or generating profiles again is unnecessary |
 | Matching adventure build not found | Register the sidecar from that exact module build; test with a new game |
 | No AI reply | Studio running, AI service enabled, key/model access and quota, gameplay guardrails, game unpaused |
 | Companion replies always say they were discarded | Rebuild with the updated companion handler, install the matching copy and start a new game. Modules with catch-all speech listeners previously treated ordinary speech as a new order. Actual orders, ownership changes and changed companion preferences still cancel outdated replies. Saved AI profiles can be reused |

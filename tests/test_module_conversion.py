@@ -74,7 +74,7 @@ class ConversionTests(unittest.TestCase):
                 if 'void main(' in f.read_text():(Path(args[args.index('-b')+1])/(f.stem+'.ncs')).write_bytes(b'NCS fixture')
             return SimpleNamespace(returncode=0,stdout='',stderr='')
         store=Store(self.root/'store');before=self.path.read_bytes()
-        with patch('rwstudio.module_conversion.runtime',side_effect=runtime),patch('rwstudio.module_conversion.subprocess.run',side_effect=compile),patch('rwstudio.player_package.export_keys',return_value=[]):
+        with patch('rwstudio.module_conversion.runtime',side_effect=runtime),patch('rwstudio.nwn_compiler.subprocess.run',side_effect=compile),patch('rwstudio.player_package.export_keys',return_value=[]):
             manifest=build(self.path,self.report,self.p,store,cfg)
         folder=store.root/'builds'/manifest['build_id'];output=folder/manifest['module'];converted=Archive(output);old=Archive(self.path)
         self.assertEqual(output.name,self.p['module_name']+'.mod')

@@ -67,7 +67,7 @@
         "measured": true,
         "wood": "#80542f",
         "appearance": 5200,
-        "model": "rd0ab5eb7486"
+        "model": "rd4de51d7bc7"
       },
       {
         "room": "vestibule",
@@ -83,7 +83,7 @@
         "measured": true,
         "wood": "#80542f",
         "appearance": 5200,
-        "model": "rd0ab5eb7486"
+        "model": "rd4de51d7bc7"
       },
       {
         "room": "vestibule",
@@ -99,7 +99,7 @@
         "measured": true,
         "wood": "#80542f",
         "appearance": 5200,
-        "model": "rd0ab5eb7486"
+        "model": "rd4de51d7bc7"
       },
       {
         "room": "throne_hall",
@@ -115,7 +115,7 @@
         "measured": true,
         "wood": "#80542f",
         "appearance": 5200,
-        "model": "rd0ab5eb7486"
+        "model": "rd4de51d7bc7"
       },
       {
         "room": "throne_hall",
@@ -131,7 +131,7 @@
         "measured": true,
         "wood": "#80542f",
         "appearance": 5200,
-        "model": "rd0ab5eb7486"
+        "model": "rd4de51d7bc7"
       },
       {
         "room": "council_study",
@@ -147,7 +147,7 @@
         "measured": true,
         "wood": "#80542f",
         "appearance": 5200,
-        "model": "rd0ab5eb7486"
+        "model": "rd4de51d7bc7"
       }
     ],
     "openings": [
@@ -303,7 +303,7 @@
         "width": 2
       }
     ],
-    "tileset": "r23e35cfa",
+    "tileset": "r2163a149",
     "measured_tiles": [
       179,
       185,
@@ -771,7 +771,7 @@
         "measured": true,
         "wood": "#80542f",
         "appearance": 5201,
-        "model": "rd87e9a0fb89"
+        "model": "rde5e1f5ce4f"
       }
     ],
     "openings": [
@@ -1180,7 +1180,7 @@
         "width": 4
       }
     ],
-    "tileset": "rdc483d55",
+    "tileset": "r68526ade",
     "measured_tiles": [
       168,
       185,
@@ -1684,7 +1684,7 @@
         "measured": true,
         "wood": "#71523c",
         "appearance": 5202,
-        "model": "rdabaf2b7982"
+        "model": "rd3265c0ee67"
       },
       {
         "room": "ember_vault",
@@ -1700,7 +1700,7 @@
         "measured": true,
         "wood": "#71523c",
         "appearance": 5202,
-        "model": "rdabaf2b7982"
+        "model": "rd3265c0ee67"
       }
     ],
     "openings": [
@@ -1910,7 +1910,7 @@
         "width": 4.0
       }
     ],
-    "tileset": "re0ade082",
+    "tileset": "rb80783d3",
     "measured_tiles": [
       248,
       258,

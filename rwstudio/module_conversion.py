@@ -7,12 +7,12 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import tempfile
 import zipfile
 from .builder import ROOT,BUILD_LOCK,literal,conversation,string
 from .content import canonical
 from .storage import write_json
+from .nwn_compiler import compile_scripts
 from .module_analysis import Resources,sha256
 from .nwn.analysis_formats import Archive,gff
 from .nwn.gff import read,write,text
@@ -185,7 +185,7 @@ def _build(path,report,profile,store,config,progress):
         out=Path(temp);source=out/'source';source.mkdir();compiled=out/'compiled';compiled.mkdir()
         for name,body in scripts.items():(source/(name+'.nss')).write_text(body+'\n',encoding='utf-8')
         progress('Compiling the additional AI and companion scripts')
-        result=subprocess.run([str(compiler.resolve()),'-n',str(game_root.resolve()),'-i',str(source.resolve()),'-b',str(compiled.resolve()),*[f.name for f in sorted(source.glob('*.nss'))]],cwd=source,capture_output=True,text=True,timeout=240,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        result=compile_scripts(compiler,game_root,source,compiled,timeout=240,progress=progress)
         if result.returncode:raise ValueError('Conversion script compilation failed: '+(result.stdout+result.stderr)[-6000:])
         (out/'compile.log').write_text(result.stdout+result.stderr,encoding='utf-8')
         for name,body in scripts.items():

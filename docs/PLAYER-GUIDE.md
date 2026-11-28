@@ -44,6 +44,8 @@ Changes apply to new requests and persist when you save the game. A reply alread
 
 New companions inherit these settings. To override one companion's length, use its **Reply** control under `!companions`; choose **Use AI response settings** to return to the shared default. Existing explicit companion preferences are retained. Companion tone remains a separate per-character choice.
 
+Studio 1.3.1 also fixes companion replies incorrectly discarded when custom module scripts merely hear ordinary speech. Rebuild the adventure and start a new game for this shared handler fix; saved AI profiles can be reused.
+
 The service encourages natural speech in existing adventures too. Adding the in-game panel or updated defaults to an older module requires rebuilding and starting a new game; an old save keeps its embedded scripts and preferences. For an existing game with `!aisettings`, select the four choices manually (older panels call Normal length **Natural**). No additional API request is made when you change a setting.
 
 ### Quick command reference

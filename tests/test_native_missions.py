@@ -132,7 +132,7 @@ class NativeMissions(unittest.TestCase):
                 if 'void main(' in f.read_text(): (Path(args[args.index('-b')+1]) / (f.stem+'.ncs')).write_bytes(b'NCS fixture')
             return SimpleNamespace(returncode=0, stdout='', stderr='')
         before = sha256(self.path); store = Store(self.root / 'store')
-        with patch('rwstudio.module_conversion.runtime', side_effect=runtime), patch('rwstudio.module_conversion.subprocess.run', side_effect=compile), patch('rwstudio.player_package.export_keys', return_value=[]):
+        with patch('rwstudio.module_conversion.runtime', side_effect=runtime), patch('rwstudio.nwn_compiler.subprocess.run', side_effect=compile), patch('rwstudio.player_package.export_keys', return_value=[]):
             built = build(self.path, self.report, self.p, store, cfg)
         folder = Path(built['path']).parent; converted = Archive(Path(built['path'])); original = Archive(self.path)
         for key in original.index:

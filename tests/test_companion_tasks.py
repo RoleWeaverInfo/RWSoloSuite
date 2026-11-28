@@ -63,8 +63,13 @@ class CompanionTaskTests(unittest.TestCase):
         with self.assertRaises(AIError):reply(Provider('unused'),p,data)
     def test_answers_are_bounded_and_do_not_share_private_history(self):
         provider=Provider('unused');data=payload();data.update(history='PRIVATE_PLAYER_TRANSCRIPT',full_story='HIDDEN_FULL_PLOT')
-        with patch.object(provider,'request',return_value=dict(reply='x'*900,action='none')) as request:result=reply(provider,example(),data)
-        self.assertEqual(len(result['reply']),240);self.assertNotIn('PRIVATE_PLAYER_TRANSCRIPT',json.dumps(request.call_args.args[1]));self.assertNotIn('HIDDEN_FULL_PLOT',json.dumps(request.call_args.args[1]))
+        for length,limit in ((None,600),(0,240),(2,850)):
+            with self.subTest(length=length):
+                data['game']={} if length is None else {'dialogue_settings':dict(version=1,length=length)}
+                with patch.object(provider,'request',return_value=dict(reply='x'*900,action='none')) as request:result=reply(provider,example(),data)
+                self.assertEqual(len(result['reply']),limit)
+                self.assertNotIn('PRIVATE_PLAYER_TRANSCRIPT',json.dumps(request.call_args.args[1]))
+                self.assertNotIn('HIDDEN_FULL_PLOT',json.dumps(request.call_args.args[1]))
 
 @unittest.skipUnless(GAME.is_dir() and COMPILER.is_file(),'NWN/compiler required')
 class NativeCompanionTaskTests(unittest.TestCase):
